@@ -249,4 +249,10 @@ urlpatterns = [
         name='batch_qr'
     ),
 
+    path(
+        'reports/', 
+        views.reports, 
+        name='reports'
+    ),
+
 ]

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Reports</h1>
+    <button type="button" class="btn btn-outline-dark d-print-none" onclick="window.print()">Print</button>
+</div>
+
+<h2>Farmer Contributions</h2>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr><th>Farmer</th><th>Deliveries</th><th>Delivered</th><th>Accepted</th><th>Unit</th></tr>
+        </thead>
+        <tbody>
+            {% for row in farmer_report %}
+            <tr>
+                <td>{{ row.farmer__name }}</td>
+                <td>{{ row.deliveries }}</td>
+                <td>{{ row.delivered }}</td>
+                <td>{{ row.accepted|default_if_none:0 }}</td>
+                <td>{{ row.unit }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No deliveries yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="mt-4">Batch Status</h2>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr><th>Status</th><th>Number of Batches</th></tr>
+        </thead>
+        <tbody>
+            {% for row in batch_report %}
+            <tr><td>{{ row.status }}</td><td>{{ row.total }}</td></tr>
+            {% empty %}
+            <tr><td colspan="2">No batches yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="mt-4">Production Activity</h2>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr><th>Product</th><th>Batches</th><th>Batch Quantity</th><th>Unit</th><th>Processed Batches</th><th>Packages</th></tr>
+        </thead>
+        <tbody>
+            {% for row in production_report %}
+            <tr>
+                <td>{{ row.product__name }}</td>
+                <td>{{ row.batches }}</td>
+                <td>{{ row.quantity }}</td>
+                <td>{{ row.unit }}</td>
+                <td>{{ row.processed }}</td>
+                <td>{{ row.packages|default_if_none:0 }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No production yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

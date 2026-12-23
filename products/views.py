@@ -28,7 +28,7 @@ import qrcode
 from io import BytesIO
 from django.http import HttpResponse
 from django.contrib import messages
-from django.db.models import ProtectedError
+from django.db.models import ProtectedError, Count, Sum, Q
 
 
 def safe_delete(request, obj, label):
@@ -786,4 +786,53 @@ def batch_qr(request, pk):
     return HttpResponse(
         buffer.getvalue(),
         content_type='image/png'
+    )
+
+
+
+
+
+@login_required
+def reports(request):
+    farmer_report = (
+        Delivery.objects
+        .values('farmer_id', 'farmer__name', 'unit')
+        .annotate(
+            deliveries=Count('id'),
+            delivered=Sum('quantity'),
+            accepted=Sum(
+                'quality_check__quantity_accepted',
+                filter=Q(quality_check__status='Passed')
+            ),
+        )
+        .order_by('farmer__name', 'farmer_id', 'unit')
+    )
+
+    batch_report = (
+        Batch.objects
+        .values('status')
+        .annotate(total=Count('id'))
+        .order_by('status')
+    )
+
+    production_report = (
+        Batch.objects
+        .values('product_id', 'product__name', 'unit')
+        .annotate(
+            batches=Count('id'),
+            quantity=Sum('quantity'),
+            processed=Count('processing', filter=Q(processing__status='Completed')),
+            packages=Sum('packaging__number_of_packages', filter=Q(packaging__status='Completed')),
+        )
+        .order_by('product__name', 'product_id', 'unit')
+    )
+
+    return render(
+        request,
+        'reports/reports.html',
+        {
+            'farmer_report': farmer_report,
+            'batch_report': batch_report,
+            'production_report': production_report,
+        }
     )
