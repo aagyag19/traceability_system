@@ -100,22 +100,49 @@ class BatchForm(forms.ModelForm):
             'status',
             'remarks',
         ]
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         passed = Q(quality_check__status='Passed')
         if self.instance.pk:
             passed |= Q(batches=self.instance)
-        self.fields['deliveries'].queryset = Delivery.objects.filter(passed).distinct()
+        other_batches = Batch.objects.exclude(pk=self.instance.pk)
+        self.fields['deliveries'].queryset = (
+            Delivery.objects.filter(passed)
+            .exclude(batches__in=other_batches)
+            .distinct()
+        )
 
     def clean(self):
         data = super().clean()
         product = data.get('product')
         deliveries = data.get('deliveries')
         quantity = data.get('quantity')
+        unit = data.get('unit')
+
         if quantity is not None and quantity <= 0:
             self.add_error('quantity', 'Quantity must be more than 0.')
-        if product and deliveries and deliveries.exclude(product=product).exists():
+
+        if not deliveries:
+            return data
+
+        if product and deliveries.exclude(product=product).exists():
             self.add_error('deliveries', 'All deliveries must be of the selected product.')
+
+        if unit and deliveries.exclude(unit=unit).exists():
+            self.add_error('unit', 'The batch and all its deliveries must use the same unit.')
+        elif quantity is not None:
+            accepted = sum(
+                delivery.quality_check.quantity_accepted
+                for delivery in deliveries.select_related('quality_check')
+                if hasattr(delivery, 'quality_check')
+                and delivery.quality_check.status == 'Passed'
+            )
+            if quantity > accepted:
+                self.add_error(
+                    'quantity',
+                    f'Quantity cannot be more than the accepted total ({accepted} {unit}).'
+                )
         return data
     
 
