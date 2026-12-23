@@ -80,7 +80,7 @@ def cooperative_create(request):
 
 @login_required
 def cooperative_update(request, pk):
-    cooperative = Cooperative.objects.get(pk=pk)
+    cooperative = get_object_or_404(Cooperative, pk=pk)
 
     if request.method == 'POST':
         form = CooperativeForm(request.POST, instance=cooperative)
@@ -103,7 +103,7 @@ def cooperative_update(request, pk):
 
 @login_required
 def cooperative_delete(request, pk):
-    cooperative = Cooperative.objects.get(pk=pk)
+    cooperative = get_object_or_404(Cooperative, pk=pk)
 
     if request.method == 'POST':
         safe_delete(request, cooperative, 'Cooperative')
@@ -145,7 +145,7 @@ def farmer_create(request):
 
 @login_required
 def farmer_update(request, pk):
-    farmer = Farmer.objects.get(pk=pk)
+    farmer = get_object_or_404(Farmer, pk=pk)
 
     if request.method == 'POST':
         form = FarmerForm(request.POST, instance=farmer)
@@ -168,7 +168,7 @@ def farmer_update(request, pk):
 
 @login_required
 def farmer_delete(request, pk):
-    farmer = Farmer.objects.get(pk=pk)
+    farmer = get_object_or_404(Farmer, pk=pk)
 
     if request.method == 'POST':
         safe_delete(request, farmer, 'Farmer')

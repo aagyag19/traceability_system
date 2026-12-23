@@ -20,7 +20,7 @@ This project addresses these challenges by providing a centralized web-based sys
 * Generate unique QR codes for product batches.
 * Allow consumers to verify product information using batch numbers or QR codes.
 * Provide a centralized system for cooperative staff to manage traceability records.
-* Generate reports related to farmers, batches, and production activities.
+
 
 ## Key Features
 ### Farmer Management

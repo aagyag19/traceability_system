@@ -51,6 +51,12 @@ class DeliveryForm(forms.ModelForm):
             'unit',
             'remarks',
         ]
+    def clean_quantity(self):
+        quantity = self.cleaned_data['quantity']
+        if quantity <= 0:
+            raise forms.ValidationError('Quantity must be more than 0.')
+        return quantity
+    
 
 class QualityCheckForm(forms.ModelForm):
     class Meta:
@@ -65,6 +71,21 @@ class QualityCheckForm(forms.ModelForm):
             'status',
             'remarks',
         ]
+
+    def clean(self):
+        data = super().clean()
+        delivery = data.get('delivery')
+        accepted = data.get('quantity_accepted')
+        check_date = data.get('check_date')
+        if accepted is not None and accepted < 0:
+            self.add_error('quantity_accepted', 'Cannot be negative.')
+        elif delivery and accepted is not None and accepted > delivery.quantity:
+            self.add_error('quantity_accepted', 'Cannot be more than the delivered quantity.')
+        if delivery and check_date and check_date < delivery.delivery_date:
+            self.add_error('check_date', 'Cannot be before the delivery date.')
+        return data
+
+
 
 class BatchForm(forms.ModelForm):
     class Meta:
@@ -85,6 +106,18 @@ class BatchForm(forms.ModelForm):
         if self.instance.pk:
             passed |= Q(batches=self.instance)
         self.fields['deliveries'].queryset = Delivery.objects.filter(passed).distinct()
+
+    def clean(self):
+        data = super().clean()
+        product = data.get('product')
+        deliveries = data.get('deliveries')
+        quantity = data.get('quantity')
+        if quantity is not None and quantity <= 0:
+            self.add_error('quantity', 'Quantity must be more than 0.')
+        if product and deliveries and deliveries.exclude(product=product).exists():
+            self.add_error('deliveries', 'All deliveries must be of the selected product.')
+        return data
+    
 
 class ProcessingForm(forms.ModelForm):
     class Meta:
