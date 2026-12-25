@@ -1,1 +1,109 @@
-<mxfile host="app.diagrams.net"><diagram name="Use Case"><mxGraphModel grid="1" gridSize="10" page="1" pageWidth="900" pageHeight="950"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="sys" value="Traceability System for Agricultural Cooperatives" style="rounded=0;fillColor=none;verticalAlign=top;fontStyle=1;fontSize=14;spacingTop=8" vertex="1" parent="1"><mxGeometry x="180" y="20" width="560" height="900" as="geometry"/></mxCell><mxCell id="staff" value="Cooperative Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1" vertex="1" parent="1"><mxGeometry x="60" y="380" width="40" height="80" as="geometry"/></mxCell><mxCell id="cons" value="Consumer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1" vertex="1" parent="1"><mxGeometry x="820" y="640" width="40" height="80" as="geometry"/></mxCell><mxCell id="u0" value="Log in / Log out" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="70" width="200" height="50" as="geometry"/></mxCell><mxCell id="a0" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u0"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u1" value="Manage cooperatives" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="138" width="200" height="50" as="geometry"/></mxCell><mxCell id="a1" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u1"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u2" value="Manage farmers" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="206" width="200" height="50" as="geometry"/></mxCell><mxCell id="a2" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u3" value="Manage products" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="274" width="200" height="50" as="geometry"/></mxCell><mxCell id="a3" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u3"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u4" value="Record deliveries" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="342" width="200" height="50" as="geometry"/></mxCell><mxCell id="a4" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u4"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u5" value="Record quality checks" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="410" width="200" height="50" as="geometry"/></mxCell><mxCell id="a5" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u5"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u6" value="Manage batches" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="478" width="200" height="50" as="geometry"/></mxCell><mxCell id="a6" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u6"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u7" value="Record processing" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="546" width="200" height="50" as="geometry"/></mxCell><mxCell id="a7" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u7"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u8" value="Record packaging" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="614" width="200" height="50" as="geometry"/></mxCell><mxCell id="a8" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u8"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u9" value="Record distribution" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="682" width="200" height="50" as="geometry"/></mxCell><mxCell id="a9" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u9"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u10" value="Generate batch QR code" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="750" width="200" height="50" as="geometry"/></mxCell><mxCell id="a10" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u10"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="u11" value="View reports" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="220" y="818" width="200" height="50" as="geometry"/></mxCell><mxCell id="a11" value="" style="endArrow=none" edge="1" parent="1" source="staff" target="u11"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="ver" value="Verify product" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="510" y="655" width="180" height="50" as="geometry"/></mxCell><mxCell id="scan" value="Scan QR code" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="510" y="520" width="180" height="50" as="geometry"/></mxCell><mxCell id="num" value="Enter batch number" style="ellipse;whiteSpace=wrap;html=1" vertex="1" parent="1"><mxGeometry x="510" y="800" width="180" height="50" as="geometry"/></mxCell><mxCell id="c1" value="" style="endArrow=none" edge="1" parent="1" source="cons" target="ver"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="x1" value="«extend»" style="dashed=1;endArrow=open;html=1" edge="1" parent="1" source="scan" target="ver"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="x2" value="«extend»" style="dashed=1;endArrow=open;html=1" edge="1" parent="1" source="num" target="ver"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="Electron">
+  <diagram name="Use Case" id="0">
+    <mxGraphModel dx="1873" dy="1313" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;fillColor=none;verticalAlign=top;fontStyle=1;fontSize=14;spacingTop=8" value="Traceability System for Agricultural Cooperatives" vertex="1">
+          <mxGeometry height="875" width="480" x="290" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1" value="Cooperative Staff" vertex="1">
+          <mxGeometry height="80" width="40" x="40" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="cons" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1" value="Consumer" vertex="1">
+          <mxGeometry height="80" width="40" x="840" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="u0" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Log in / Log out" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Manage cooperatives" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Manage farmers" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="211" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Manage products" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Record deliveries" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Record quality checks" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Manage batches" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="483" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="staff" style="endArrow=none" target="u6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u7" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Record processing" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="551" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u8" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Record packaging" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="619" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u9" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Record distribution" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="687" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u10" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Generate batch QR code" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u11" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="View reports" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="823" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" edge="1" parent="1" source="staff" style="endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ver" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Verify product" vertex="1">
+          <mxGeometry height="50" width="180" x="580" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="scan" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Scan QR code" vertex="1">
+          <mxGeometry height="50" width="180" x="580" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="num" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Enter batch number" vertex="1">
+          <mxGeometry height="50" width="180" x="580" y="737" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" edge="1" parent="1" source="cons" style="endArrow=none" target="ver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" edge="1" parent="1" source="scan" style="dashed=1;endArrow=open;html=1" target="ver" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" edge="1" parent="1" source="num" style="dashed=1;endArrow=open;html=1" target="ver" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

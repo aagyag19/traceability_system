@@ -159,6 +159,14 @@ class ProcessingForm(forms.ModelForm):
             'remarks',
         ]
 
+    def clean(self):
+        data = super().clean()
+        started = data.get('started_at')
+        completed = data.get('completed_at')
+        if started and completed and completed < started:
+            self.add_error('completed_at', 'Cannot be before the start time.')
+        return data
+
 class PackagingForm(forms.ModelForm):
     class Meta:
         model = Packaging
@@ -174,6 +182,14 @@ class PackagingForm(forms.ModelForm):
             'remarks',
         ]
 
+    def clean(self):
+        data = super().clean()
+        started = data.get('started_at')
+        completed = data.get('completed_at')
+        if started and completed and completed < started:
+            self.add_error('completed_at', 'Cannot be before the start time.')
+        return data
+
 class DistributionForm(forms.ModelForm):
     class Meta:
         model = Distribution
@@ -186,3 +202,11 @@ class DistributionForm(forms.ModelForm):
             'status',
             'remarks',
         ]
+
+    def clean(self):
+        data = super().clean()
+        dispatched = data.get('dispatch_date')
+        delivered = data.get('delivery_date')
+        if dispatched and delivered and delivered < dispatched:
+            self.add_error('delivery_date', 'Cannot be before the dispatch date.')
+        return data
